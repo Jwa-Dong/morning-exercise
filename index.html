@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>자율신경을 살리는 아침운동</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Black+Han+Sans&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --dawn-1:#1a1f3a;
+    --dawn-2:#2d2a4a;
+    --dawn-3:#5c4a6e;
+    --peach:#f7a072;
+    --gold:#ffd6a0;
+    --cream:#fff4e6;
+    --soft:#e8d5c4;
+    --green:#9ed8a8;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{height:100%;overflow:hidden;}
+  body{
+    font-family:'Gowun Dodum',sans-serif;
+    background:linear-gradient(160deg,var(--dawn-1) 0%,var(--dawn-2) 45%,var(--dawn-3) 100%);
+    color:var(--cream);
+    display:flex;align-items:center;justify-content:center;
+    position:relative;
+    transition:background 1.5s ease;
+  }
+  /* sun */
+  .sun{
+    position:absolute;top:-120px;left:50%;transform:translateX(-50%);
+    width:300px;height:300px;border-radius:50%;
+    background:radial-gradient(circle,var(--gold) 0%,var(--peach) 55%,transparent 72%);
+    filter:blur(12px);opacity:.35;
+    transition:top 2s ease,opacity 2s ease;
+    pointer-events:none;
+  }
+  body.active .sun{top:-40px;opacity:.6;}
+  body.done .sun{top:60px;opacity:.85;}
+
+  .stars{position:absolute;inset:0;pointer-events:none;}
+  .star{position:absolute;width:2px;height:2px;background:var(--cream);border-radius:50%;opacity:.5;animation:tw 3s infinite ease-in-out;}
+  @keyframes tw{0%,100%{opacity:.15}50%{opacity:.7}}
+
+  .wrap{
+    position:relative;z-index:2;width:100%;max-width:460px;height:100%;
+    padding:32px 26px;display:flex;flex-direction:column;
+  }
+
+  /* INTRO */
+  .intro{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:8px;}
+  .intro .eyebrow{font-size:13px;letter-spacing:4px;color:var(--peach);opacity:.9;}
+  .intro h1{font-family:'Black Han Sans',sans-serif;font-size:38px;line-height:1.25;color:var(--cream);font-weight:400;}
+  .intro h1 span{color:var(--gold);}
+  .intro p{font-size:15px;opacity:.7;margin-top:6px;line-height:1.7;}
+  .steplist{margin:26px 0;width:100%;text-align:left;display:flex;flex-direction:column;gap:9px;}
+  .steplist .row{display:flex;gap:12px;align-items:baseline;font-size:14px;opacity:.85;}
+  .steplist .row b{color:var(--peach);font-family:'Black Han Sans';font-size:13px;min-width:20px;}
+
+  .btn{
+    border:none;border-radius:50px;cursor:pointer;font-family:'Gowun Dodum';
+    font-size:18px;padding:18px 0;width:100%;
+    background:linear-gradient(135deg,var(--peach),var(--gold));
+    color:#2b1d2e;font-weight:bold;letter-spacing:1px;
+    box-shadow:0 10px 30px rgba(247,160,114,.35);
+    transition:transform .15s,box-shadow .15s;
+  }
+  .btn:active{transform:scale(.97);}
+  .btn.ghost{background:transparent;border:1.5px solid rgba(255,244,230,.4);color:var(--cream);box-shadow:none;font-size:15px;padding:14px 0;}
+  .hint{font-size:12px;opacity:.5;margin-top:14px;}
+
+  /* WORKOUT */
+  .workout{display:none;flex:1;flex-direction:column;}
+  body.running .workout{display:flex;}
+  body.running .intro{display:none;}
+
+  .topbar{display:flex;justify-content:space-between;align-items:center;font-size:13px;opacity:.7;}
+  .progress{height:4px;width:100%;background:rgba(255,255,255,.12);border-radius:4px;margin-top:14px;overflow:hidden;}
+  .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--peach),var(--gold));border-radius:4px;transition:width .5s;}
+
+  .stage{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;}
+  .stepno{font-size:14px;letter-spacing:3px;color:var(--peach);margin-bottom:18px;}
+  .icon{font-size:72px;margin-bottom:18px;animation:bob 2.4s ease-in-out infinite;}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  .stage h2{font-family:'Black Han Sans';font-size:30px;font-weight:400;line-height:1.3;margin-bottom:14px;}
+  .stage .desc{font-size:15px;opacity:.7;line-height:1.7;max-width:320px;}
+
+  .counter{
+    font-family:'Black Han Sans';font-size:96px;color:var(--gold);
+    margin:24px 0 4px;line-height:1;min-height:96px;
+    text-shadow:0 0 40px rgba(255,214,160,.4);
+  }
+  .counter small{font-size:24px;opacity:.7;}
+
+  .ring{position:relative;width:200px;height:200px;margin:10px 0;}
+  .ring svg{transform:rotate(-90deg);}
+  .ring .num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Black Han Sans';font-size:60px;color:var(--gold);}
+
+  .controls{display:flex;gap:10px;margin-top:10px;}
+  .controls .btn{font-size:14px;padding:15px 0;}
+
+  /* 명상 호흡 애니메이션 */
+  .ring.breathe svg{animation:breath 8s ease-in-out infinite;}
+  @keyframes breath{0%,100%{transform:rotate(-90deg) scale(1)}50%{transform:rotate(-90deg) scale(1.12)}}
+  .breathLabel{font-size:16px;color:var(--gold);margin-top:6px;letter-spacing:2px;min-height:24px;}
+
+  /* 연속 기록 배지 */
+  .streak{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(255,214,160,.12);border:1px solid rgba(255,214,160,.3);
+    border-radius:30px;padding:8px 18px;font-size:14px;color:var(--gold);
+    margin-top:4px;
+  }
+
+  /* DONE */
+  .done-screen{display:none;flex:1;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:14px;}
+  body.finished .done-screen{display:flex;}
+  body.finished .workout{display:none;}
+  .done-screen .big{font-size:64px;}
+  .done-screen h2{font-family:'Black Han Sans';font-size:32px;font-weight:400;}
+  .done-screen p{opacity:.7;font-size:15px;line-height:1.7;}
+</style>
+</head>
+<body>
+<div class="sun"></div>
+<div class="stars" id="stars"></div>
+
+<div class="wrap">
+  <!-- INTRO -->
+  <section class="intro" id="intro">
+    <div class="eyebrow">MORNING ROUTINE</div>
+    <h1>자율신경을<br>살리는 <span>아침운동</span></h1>
+    <p>음성이 안내합니다. 화면을 보지 않아도<br>소리만 듣고 천천히 따라오세요.</p>
+    <div class="steplist">
+      <div class="row"><b>1</b><span>발끝 당겼다 펴기 · 10회</span></div>
+      <div class="row"><b>2</b><span>엄지발가락 부딪치기 · 20회</span></div>
+      <div class="row"><b>3</b><span>양무릎 끌어안기 · 30초</span></div>
+      <div class="row"><b>4</b><span>무릎 세워 좌우로 흔들기 · 10회</span></div>
+      <div class="row"><b>5</b><span>고양이·소 자세 · 10회</span></div>
+      <div class="row"><b>6</b><span>어깨 올렸다 힘빼기 · 10회</span></div>
+      <div class="row"><b>7</b><span>명상 · 3분</span></div>
+    </div>
+    <button class="btn" id="startBtn">시작하기 · 약 8분</button>
+    <div class="hint">소리를 켜고 편한 자세로 누워주세요</div>
+    <div class="streak" id="introStreak" style="display:none"></div>
+  </section>
+
+  <!-- WORKOUT -->
+  <section class="workout" id="workout">
+    <div class="topbar">
+      <span id="stepLabel">1 / 7</span>
+      <span id="clock"></span>
+    </div>
+    <div class="progress"><i id="bar"></i></div>
+
+    <div class="stage">
+      <div class="stepno" id="stepno">STEP 1</div>
+      <div class="icon" id="icon">🦶</div>
+      <h2 id="title">준비</h2>
+      <div class="counter" id="repBox" style="display:none"></div>
+      <div class="ring" id="ringBox" style="display:none">
+        <svg width="200" height="200">
+          <circle cx="100" cy="100" r="90" stroke="rgba(255,255,255,.12)" stroke-width="10" fill="none"/>
+          <circle id="ringFill" cx="100" cy="100" r="90" stroke="url(#g)" stroke-width="10" fill="none"
+            stroke-linecap="round" stroke-dasharray="565" stroke-dashoffset="0"/>
+          <defs><linearGradient id="g"><stop offset="0%" stop-color="#f7a072"/><stop offset="100%" stop-color="#ffd6a0"/></linearGradient></defs>
+        </svg>
+        <div class="num" id="ringNum">30</div>
+      </div>
+      <div class="breathLabel" id="breathLabel" style="display:none"></div>
+      <div class="desc" id="desc"></div>
+    </div>
+
+    <div class="controls">
+      <button class="btn ghost" id="prevBtn">‹ 이전</button>
+      <button class="btn ghost" id="pauseBtn">일시정지</button>
+      <button class="btn ghost" id="skipBtn">다음 ›</button>
+    </div>
+  </section>
+
+  <!-- DONE -->
+  <section class="done-screen" id="doneScreen">
+    <div class="big">🌅</div>
+    <h2>아침운동 완료!</h2>
+    <p>몸과 마음이 깨어났습니다.<br>오늘 하루도 평온하게 시작하세요.</p>
+    <div class="streak" id="doneStreak" style="display:none"></div>
+    <button class="btn" id="againBtn">다시 하기</button>
+  </section>
+</div>
+
+<script>
+/* ---------- 운동 데이터 ---------- */
+const steps = [
+  { title:"발끝 당겼다 펴기", icon:"🦶", type:"rep", reps:10, interval:1300, beatsPerRep:2,
+    desc:"발끝을 몸쪽으로 당겼다가, 쭉 펴주세요. (당기고 펴면 1회)",
+    intro:"누운 자세에서 발끝을 몸쪽으로 당겼다가 다시 쭉 펴줍니다. 당겼다 펴는 것이 한 번이에요. 열 번 진행할게요.",
+    cue:["당기고","펴고"] },
+  { title:"엄지발가락 부딪치기", icon:"👣", type:"rep", reps:20, interval:850,
+    desc:"발끝을 좌우로 움직여 엄지발가락을 부딪쳐주세요.",
+    intro:"양발을 좌우로 움직여 엄지발가락을 가볍게 부딪쳐줍니다. 스무 번 할게요.",
+    cue:["톡"] },
+  { title:"양무릎 끌어안기", icon:"🫂", type:"hold", sec:30,
+    desc:"양무릎을 가슴쪽으로 끌어안고 깊게 호흡하세요.",
+    intro:"양 무릎을 가슴쪽으로 끌어안고, 깊게 호흡하면서 삼십 초간 유지합니다.",
+    cue:null },
+  { title:"무릎 세워 좌우로 흔들기", icon:"🔄", type:"rep", reps:10, interval:2400,
+    desc:"무릎을 세우고 좌우로 부드럽게 넘겨주세요.",
+    intro:"무릎을 세운 채 좌우로 부드럽게 넘겨줍니다. 허리가 시원하게 풀립니다. 열 번 할게요.",
+    cue:["왼쪽","오른쪽"] },
+  { title:"고양이 소 자세", icon:"🐱", type:"rep", reps:10, interval:3000,
+    desc:"엎드려 등을 둥글게 말았다가, 배를 내리며 젖혀주세요.",
+    intro:"엎드린 자세에서 숨을 내쉬며 등을 둥글게 말고, 들이쉬며 배를 내려 젖혀줍니다. 열 번 진행할게요.",
+    cue:["등을 말고","배를 내리고"] },
+  { title:"어깨 올렸다 힘빼기", icon:"🙆", type:"rep", reps:10, interval:2600,
+    desc:"앉아서 어깨를 귀까지 올렸다가, 툭 힘을 빼세요.",
+    intro:"편하게 앉아 어깨를 귀까지 끌어올렸다가, 툭 하고 힘을 빼줍니다. 열 번 할게요.",
+    cue:["올리고","힘빼고"] },
+  { title:"명상", icon:"🧘", type:"hold", sec:180,
+    desc:"눈을 감고 호흡에 집중하세요.",
+    intro:"편하게 앉거나 누워 눈을 감고, 들숨과 날숨에 집중하며 삼 분간 명상합니다. 잔잔한 음악과 함께하세요.",
+    cue:null, music:true },
+];
+const ORDINAL=["첫 번째","두 번째","세 번째","네 번째","다섯 번째","여섯 번째","일곱 번째"];
+
+/* ---------- 상태 ---------- */
+let idx=0, count=0, timer=null, paused=false;
+const $=id=>document.getElementById(id);
+const RING=565;
+
+/* 별 생성 */
+const starsEl=$('stars');
+for(let i=0;i<40;i++){const s=document.createElement('div');s.className='star';
+  s.style.left=Math.random()*100+'%';s.style.top=Math.random()*70+'%';
+  s.style.animationDelay=Math.random()*3+'s';starsEl.appendChild(s);}
+
+/* 시계 */
+function tickClock(){const d=new Date();$('clock').textContent=
+  d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0');}
+tickClock();setInterval(tickClock,10000);
+
+/* ---------- 음성 ---------- */
+// 음성합성 지원 여부 안전 체크 (일부 안드로이드/인앱 브라우저는 미지원)
+const TTS = (typeof window!=='undefined'
+  && 'speechSynthesis' in window
+  && typeof window.SpeechSynthesisUtterance!=='undefined')
+  ? window.speechSynthesis : null;
+
+let koVoice=null;
+function pickVoice(){
+  if(!TTS)return;
+  try{
+    const vs=TTS.getVoices();
+    koVoice=vs.find(v=>v.lang==='ko-KR'&&/female|여|유나|heami|sora/i.test(v.name))
+          ||vs.find(v=>v.lang==='ko-KR')||null;
+  }catch(e){}
+}
+if(TTS){ try{TTS.onvoiceschanged=pickVoice;}catch(e){} pickVoice(); }
+
+// 음성이 없으면 안내 문장 길이에 맞춰 추정 시간 후 콜백 실행 → 진행이 멈추지 않음
+let speakSeq=0; // 최신 발화만 유효하게 (빠른 연속 호출 시 꼬임 방지)
+function speak(text,cb){
+  if(!TTS){
+    if(cb){
+      const ms=Math.min(6000,Math.max(1500,(text?text.length:0)*180));
+      setTimeout(cb,ms);
+    }
+    return;
+  }
+  const mySeq=++speakSeq;
+  try{
+    // 말하는 중일 때만 취소 (불필요한 cancel은 다음 speak를 무시시키는 버그 유발)
+    if(TTS.speaking||TTS.pending){ try{TTS.cancel();}catch(e){} }
+    try{TTS.resume();}catch(e){} // 일시정지 상태에 빠진 엔진 깨우기
+
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang='ko-KR'; if(koVoice)u.voice=koVoice;
+    u.rate=0.95; u.pitch=1.05;
+    let fired=false, started=false;
+    const done=()=>{ if(fired)return; fired=true; if(cb)cb(); };
+    u.onstart=()=>{started=true;};
+    u.onend=done;
+    u.onerror=done;
+
+    // 핵심 수정: cancel() 직후 speak()가 무시되는 크롬/안드로이드 버그 회피
+    // → 한 박자(80ms) 쉬었다가 발화
+    setTimeout(()=>{
+      if(mySeq!==speakSeq){done();return;} // 그 사이 새 발화가 들어왔으면 양보
+      try{ TTS.resume(); TTS.speak(u); }catch(e){ done(); return; }
+      // 3초가 지나도 발화가 시작조차 안 되면(엔진 먹통) 진행만 계속
+      setTimeout(()=>{ if(!started&&!fired) done(); },3000);
+      // 진행 멈춤 방지 백업 (문장 길이 기반, 넉넉하게 — 긴 안내도 끊지 않음)
+      const backup=Math.min(30000,Math.max(5000,(text?text.length:0)*400));
+      setTimeout(done,backup);
+    },80);
+  }catch(e){ if(cb)cb(); }
+}
+
+// 크롬 계열: 길게 말하다 멈추는 버그 방지용 주기적 resume
+setInterval(()=>{ if(TTS){ try{ if(TTS.speaking&&!TTS.paused) TTS.resume(); }catch(e){} } },4000);
+
+function ttsCancel(){ if(TTS){ try{TTS.cancel();}catch(e){} } }
+
+/* ---------- 화면 꺼짐 방지 (Wake Lock) ---------- */
+let wakeLock=null;
+async function keepAwake(){
+  try{
+    if('wakeLock' in navigator){
+      wakeLock=await navigator.wakeLock.request('screen');
+    }
+  }catch(e){}
+}
+function releaseAwake(){ try{wakeLock&&wakeLock.release();}catch(e){} wakeLock=null; }
+// 다른 앱 갔다가 돌아오면 다시 잠금
+document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState==='visible'&&document.body.classList.contains('running')) keepAwake();
+});
+
+/* ---------- 전환 종소리 (눈 감고도 동작 전환을 알 수 있게) ---------- */
+function chime(){
+  try{
+    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    const t=audioCtx.currentTime;
+    [880,1318.5].forEach((f,i)=>{ // 맑은 2음 벨
+      const o=audioCtx.createOscillator();const g=audioCtx.createGain();
+      o.type='sine';o.frequency.value=f;
+      g.gain.setValueAtTime(0,t+i*0.12);
+      g.gain.linearRampToValueAtTime(0.12,t+i*0.12+0.02);
+      g.gain.exponentialRampToValueAtTime(0.001,t+i*0.12+1.2);
+      o.connect(g);g.connect(audioCtx.destination);
+      o.start(t+i*0.12);o.stop(t+i*0.12+1.3);
+    });
+  }catch(e){}
+}
+
+/* ---------- 연속 기록 (매일 동기부여) ---------- */
+function loadDates(){ try{return JSON.parse(localStorage.getItem('me_dates')||'[]');}catch(e){return null;} }
+function saveToday(){
+  try{
+    const dates=loadDates()||[];
+    const today=new Date().toISOString().slice(0,10);
+    if(!dates.includes(today)){dates.push(today);localStorage.setItem('me_dates',JSON.stringify(dates));}
+    return dates;
+  }catch(e){return null;}
+}
+function calcStreak(dates){
+  if(!dates||!dates.length)return 0;
+  const set=new Set(dates);
+  let streak=0; const d=new Date();
+  // 오늘 안 했어도 어제까지 이어진 기록 인정
+  if(!set.has(d.toISOString().slice(0,10))) d.setDate(d.getDate()-1);
+  while(set.has(d.toISOString().slice(0,10))){streak++;d.setDate(d.getDate()-1);}
+  return streak;
+}
+function showStreak(el,prefix){
+  const dates=loadDates();
+  if(dates===null)return; // 저장 불가 환경이면 표시 안 함
+  const st=calcStreak(dates);
+  if(st>0||dates.length>0){
+    el.style.display='inline-flex';
+    el.innerHTML='🔥 '+(st>0?('연속 <b>&nbsp;'+st+'일째</b>'):'')+(st>0?' · ':'')+'총 '+dates.length+'일 운동';
+  }
+}
+
+/* ---------- 명상 배경음 (WebAudio 톤) ---------- */
+let audioCtx=null, musicNodes=[];
+function startMusic(){
+  try{
+    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    const freqs=[220,277.18,329.63]; // A3 화음 (편안한 메이저)
+    const master=audioCtx.createGain();
+    master.gain.value=0; master.connect(audioCtx.destination);
+    master.gain.linearRampToValueAtTime(0.06,audioCtx.currentTime+4);
+    freqs.forEach((f,i)=>{
+      const o=audioCtx.createOscillator();const g=audioCtx.createGain();
+      o.type='sine';o.frequency.value=f;g.gain.value=1/freqs.length;
+      // 잔잔한 흔들림
+      const lfo=audioCtx.createOscillator();const lg=audioCtx.createGain();
+      lfo.frequency.value=0.08+i*0.03; lg.gain.value=2.5;
+      lfo.connect(lg);lg.connect(o.frequency);lfo.start();
+      o.connect(g);g.connect(master);o.start();
+      musicNodes.push(o,lfo,master);
+    });
+    musicNodes._master=master;
+  }catch(e){}
+}
+function stopMusic(){
+  if(musicNodes._master&&audioCtx){
+    try{musicNodes._master.gain.linearRampToValueAtTime(0,audioCtx.currentTime+1.5);}catch(e){}
+  }
+  setTimeout(()=>{musicNodes.forEach(n=>{try{n.stop&&n.stop();}catch(e){}});musicNodes=[];},1600);
+}
+
+/* ---------- 진행 ---------- */
+function startWorkout(){
+  document.body.classList.add('running','active');
+  keepAwake();
+  idx=0; runStep();
+}
+
+let runToken=0; // 이전/다음 빠르게 누를 때 꼬임 방지
+const PREP_SEC=5; // 동작 사이 준비 시간
+
+function runStep(){
+  clearInterval(timer); paused=false; $('pauseBtn').textContent='일시정지';
+  const myToken=++runToken;
+  const s=steps[idx];
+  $('stepLabel').textContent=(idx+1)+' / '+steps.length;
+  $('stepno').textContent='STEP '+(idx+1)+' · 준비';
+  $('icon').textContent=s.icon;
+  $('title').textContent=s.title;
+  $('desc').textContent=s.desc;
+  $('bar').style.width=((idx)/steps.length*100)+'%';
+  $('breathLabel').style.display='none';
+  $('ringBox').classList.remove('breathe');
+
+  // 동작 전환 종소리
+  chime();
+
+  // 화면 세팅: 운동 때 쓰일 카운터 자리에 '준비' 표시 (레이아웃 변동 없음)
+  if(s.type==='rep'){
+    $('repBox').style.display='block'; $('ringBox').style.display='none';
+    count=0; $('repBox').innerHTML='<small>준비</small>';
+  }else{
+    $('repBox').style.display='none'; $('ringBox').style.display='block';
+    count=s.sec; $('ringNum').textContent='준비'; $('ringNum').style.fontSize='34px';
+    $('ringFill').style.strokeDashoffset=RING;
+  }
+
+  // 음성: 순번 + 제목 + 설명 + 대기 안내 → 카운트다운 → 시작
+  const announce = ORDINAL[idx]+" 동작은, "+s.title+"입니다. "+s.intro;
+  speak(announce,()=>{
+    if(myToken!==runToken)return;
+    speak("자세를 잡아주세요. "+PREP_SEC+"초 후에 시작합니다.",()=>{
+      if(myToken!==runToken)return;
+      prepCountdown(s,myToken,()=>{
+        if(myToken!==runToken)return;
+        $('stepno').textContent='STEP '+(idx+1);
+        if(s.music)startMusic();
+        if(s.type==='rep'){
+          $('repBox').innerHTML='0<small> / '+s.reps+'회</small>';
+          startReps(s);
+        }else{
+          $('ringNum').style.fontSize='';
+          $('ringNum').textContent=fmt(s.sec);
+          $('ringFill').style.strokeDashoffset=0;
+          if(s.title==='명상') startMeditation(s,myToken);
+          else startHold(s);
+        }
+      });
+    });
+  });
+}
+
+/* 대기 카운트다운: 운동 카운터가 나올 바로 그 자리에 숫자 표시
+   - 횟수 동작 → 큰 숫자 카운터 자리에 "5초 후 시작"
+   - 시간 동작 → 원형 타이머 안에 숫자, 링이 차오르며 시작을 예고 */
+function prepCountdown(s,token,done){
+  let n=PREP_SEC;
+  const show=()=>{
+    if(s.type==='rep'){
+      $('repBox').innerHTML=n+'<small> 초 후 시작</small>';
+    }else{
+      $('ringNum').style.fontSize='';
+      $('ringNum').textContent=n;
+      $('ringFill').style.strokeDashoffset=RING*(n/PREP_SEC); // 점점 차오름
+    }
+  };
+  show();
+  const tick=()=>{
+    if(token!==runToken)return;
+    if(paused){setTimeout(tick,300);return;}
+    n--;
+    if(n>0){
+      show();
+      if(n<=3) speak(["","하나","둘","셋"][n]);
+      setTimeout(tick,1000);
+    }else{
+      speak("시작");
+      done();
+    }
+  };
+  setTimeout(tick,1000);
+}
+
+/* 명상: 처음 두 호흡은 음성으로 리듬을 잡아주고, 이후 음악과 함께 진행 */
+function startMeditation(s,token){
+  $('ringBox').classList.add('breathe');
+  const bl=$('breathLabel'); bl.style.display='block';
+  // 8초 주기 호흡 라벨 (들숨 4초 / 날숨 4초) — 원이 커질 때 들이쉬기
+  let phase=0;
+  const breathTimer=setInterval(()=>{
+    if(token!==runToken){clearInterval(breathTimer);return;}
+    if(paused)return;
+    bl.textContent = (phase%2===0) ? '들이쉬세요 ···' : '내쉬세요 ···';
+    phase++;
+  },4000);
+  bl.textContent='들이쉬세요 ···';
+  // 처음 두 호흡만 음성 가이드
+  speak("코로 천천히, 들이쉬고.",()=>{ if(token!==runToken)return;
+    setTimeout(()=>{ if(token!==runToken)return;
+      speak("입으로 길게, 내쉬고.",()=>{ if(token!==runToken)return;
+        setTimeout(()=>{ if(token!==runToken)return;
+          speak("이제 편안하게 호흡을 이어가세요.");
+        },1500);
+      });
+    },1500);
+  });
+  startHold(s);
+}
+
+function startReps(s){
+  let beat=0;
+  const bpr=s.beatsPerRep||1; // 한 회를 채우는 데 필요한 박자 수
+  timer=setInterval(()=>{
+    if(paused)return;
+    beat++;
+    const word = s.cue ? s.cue[(beat-1)%s.cue.length] : null;
+    const isRepComplete = (beat % bpr === 0); // 이 박자에서 1회 완성되는가
+    if(isRepComplete) count++;
+    $('repBox').innerHTML=count+'<small> / '+s.reps+'회</small>';
+
+    // 음성 큐
+    if(word){
+      // 회가 완성되는 마지막 박자이고 5회 단위면 숫자도 함께 안내
+      if(isRepComplete && count%5===0) speak(count+'회, '+word);
+      else speak(word);
+    }else if(isRepComplete && count%5===0){
+      speak(count+'회');
+    }
+
+    if(count>=s.reps){clearInterval(timer); finishStep();}
+  },s.interval);
+}
+
+function startHold(s){
+  // 절반/마지막 안내 포인트
+  const half=Math.floor(s.sec/2);
+  timer=setInterval(()=>{
+    if(paused)return;
+    count--;
+    $('ringNum').textContent=fmt(count);
+    $('ringFill').style.strokeDashoffset=RING*(1-count/s.sec);
+    if(count===half&&s.sec>=60) speak("절반 지났습니다. 호흡을 이어가세요.");
+    if(count===10) speak("십 초 남았습니다.");
+    if(count<=0){clearInterval(timer); finishStep();}
+  },1000);
+}
+
+function finishStep(){
+  const s=steps[idx];
+  if(s.music)stopMusic();
+  $('bar').style.width=((idx+1)/steps.length*100)+'%';
+  if(idx<steps.length-1){
+    speak("좋습니다. 잘 하셨어요. 다음 동작을 알려드릴게요.",()=>{idx++; runStep();});
+  }else{
+    speak("아침운동을 모두 마쳤습니다. 수고하셨습니다.",finishAll);
+  }
+}
+
+function finishAll(){
+  runToken++; // 진행 중인 호흡 가이드 등 모두 정지
+  document.body.classList.remove('running');
+  document.body.classList.add('finished','done');
+  releaseAwake();
+  saveToday();
+  showStreak($('doneStreak'));
+}
+
+function fmt(sec){
+  if(sec<60)return sec;
+  return Math.floor(sec/60)+':'+(sec%60).toString().padStart(2,'0');
+}
+
+/* ---------- 버튼 ---------- */
+$('startBtn').onclick=()=>{
+  if(TTS){
+    // 첫 사용자 동작에서 음성 엔진 깨우기 (모바일 권한 활성화)
+    try{ const w=new SpeechSynthesisUtterance(' '); w.lang='ko-KR'; TTS.speak(w); }catch(e){}
+    pickVoice();
+  }else{
+    // 음성 미지원 기기: 텍스트+타이머로 진행됨을 안내
+    const d=$('desc'); 
+    alert("이 브라우저는 음성 안내를 지원하지 않아요.\n화면의 동작 설명과 타이머를 보고 따라하시면 됩니다.\n(소리를 들으려면 Chrome 또는 Safari로 열어주세요)");
+  }
+  startWorkout();
+};
+$('pauseBtn').onclick=function(){
+  paused=!paused;
+  this.textContent=paused?'계속하기':'일시정지';
+  if(paused){ttsCancel(); if(steps[idx].music)stopMusic();}
+  else if(steps[idx].music)startMusic();
+};
+$('prevBtn').onclick=()=>{
+  clearInterval(timer); ttsCancel();
+  if(steps[idx].music)stopMusic();
+  if(idx>0){idx--;} // 첫 동작이면 처음부터 다시
+  runStep();
+};
+$('skipBtn').onclick=()=>{
+  clearInterval(timer); ttsCancel();
+  if(steps[idx].music)stopMusic();
+  if(idx<steps.length-1){idx++; runStep();}else finishAll();
+};
+$('againBtn').onclick=()=>{
+  document.body.classList.remove('finished','done');
+  startWorkout();
+};
+
+// 첫 화면에 연속 기록 표시
+showStreak($('introStreak'));
+</script>
+</body>
+</html>
