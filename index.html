@@ -4,6 +4,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>자율신경을 살리는 아침운동</title>
+
+<!-- 카톡/SNS 공유 미리보기 (OG 태그) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="자율신경을 살리는 아침운동">
+<meta property="og:description" content="음성이 안내하는 8분 루틴 · 소리를 켜고 따라오세요 🌅">
+<meta property="og:image" content="https://jwa-dong.github.io/morning-exercise/og-image.png">
+<meta property="og:url" content="https://jwa-dong.github.io/morning-exercise/">
+<meta name="description" content="음성이 안내하는 8분 아침운동 루틴. 자율신경을 깨우는 7가지 동작.">
+
+<!-- PWA (홈 화면 추가 시 앱처럼 실행) -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1a1f3a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="아침운동">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Black+Han+Sans&display=swap" rel="stylesheet">
@@ -209,13 +227,13 @@ const steps = [
     desc:"무릎을 세우고 좌우로 부드럽게 넘겨주세요.",
     intro:"무릎을 세운 채 좌우로 부드럽게 넘겨줍니다. 허리가 시원하게 풀립니다. 열 번 할게요.",
     cue:["왼쪽","오른쪽"] },
-  { title:"고양이 소 자세", icon:"🐱", type:"rep", reps:10, interval:3000,
-    desc:"엎드려 등을 둥글게 말았다가, 배를 내리며 젖혀주세요.",
-    intro:"엎드린 자세에서 숨을 내쉬며 등을 둥글게 말고, 들이쉬며 배를 내려 젖혀줍니다. 열 번 진행할게요.",
+  { title:"고양이 소 자세", icon:"🐱", type:"rep", reps:10, interval:2500, beatsPerRep:2,
+    desc:"엎드려 등을 둥글게 말았다가, 배를 내리며 젖혀주세요. (말고 내리면 1회)",
+    intro:"엎드린 자세에서 숨을 내쉬며 등을 둥글게 말고, 들이쉬며 배를 내려 젖혀줍니다. 말았다 내리는 것이 한 번이에요. 열 번 진행할게요.",
     cue:["등을 말고","배를 내리고"] },
-  { title:"어깨 올렸다 힘빼기", icon:"🙆", type:"rep", reps:10, interval:2600,
-    desc:"앉아서 어깨를 귀까지 올렸다가, 툭 힘을 빼세요.",
-    intro:"편하게 앉아 어깨를 귀까지 끌어올렸다가, 툭 하고 힘을 빼줍니다. 열 번 할게요.",
+  { title:"어깨 올렸다 힘빼기", icon:"🙆", type:"rep", reps:10, interval:1800, beatsPerRep:2,
+    desc:"앉아서 어깨를 귀까지 올렸다가, 툭 힘을 빼세요. (올리고 빼면 1회)",
+    intro:"편하게 앉아 어깨를 귀까지 끌어올렸다가, 툭 하고 힘을 빼줍니다. 올렸다 빼는 것이 한 번이에요. 열 번 할게요.",
     cue:["올리고","힘빼고"] },
   { title:"명상", icon:"🧘", type:"hold", sec:180,
     desc:"눈을 감고 호흡에 집중하세요.",
@@ -610,6 +628,14 @@ $('againBtn').onclick=()=>{
 
 // 첫 화면에 연속 기록 표시
 showStreak($('introStreak'));
+
+// PWA 서비스워커 등록 (오프라인 지원)
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('sw.js').catch(()=>{});
+  });
+}
+
 </script>
 </body>
 </html>

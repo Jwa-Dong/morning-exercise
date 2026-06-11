@@ -1,0 +1,17 @@
+{
+  "name": "자율신경을 살리는 아침운동",
+  "short_name": "아침운동",
+  "description": "음성이 안내하는 8분 아침운동 루틴",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1a1f3a",
+  "theme_color": "#1a1f3a",
+  "lang": "ko",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
